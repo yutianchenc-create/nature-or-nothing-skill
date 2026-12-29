@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nature or Nothing 模仿技能 — Luxury Brand &amp; Emblem Cinema Skill</title>
+  <meta name="description" content="AI Agent Skill & procedural Python cinema pipeline for Mercedes-Benz Nature or Nothing / Audi style brand & university emblem promotional videos." />
+  <style>
+    :root {
+      --bg: #05070c;
+      --bg-elev: rgba(13, 18, 30, 0.72);
+      --bg-card: rgba(15, 21, 34, 0.56);
+      --border: rgba(226, 232, 240, 0.11);
+      --border-strong: rgba(236, 214, 174, 0.34);
+      --text: #f3f6fb;
+      --muted: #98a4ba;
+      --champagne: #e8cfa0;
+      --champagne-soft: rgba(232, 207, 160, 0.16);
+      --ice: #9ec5ff;
+      --platinum: linear-gradient(135deg, #ffffff 0%, #dbe5f4 45%, #e8cfa0 100%);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --serif: Georgia, "Noto Serif SC", "Songti SC", "STSong", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1200px 680px at 50% -10%, rgba(44, 88, 150, 0.22), transparent 65%),
+        radial-gradient(900px 520px at 88% 18%, rgba(232, 207, 160, 0.08), transparent 62%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1160px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(5, 7, 12, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+    }
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.82);
+      position: relative;
+      box-shadow: 0 0 18px rgba(232, 207, 160, 0.4);
+      flex-shrink: 0;
+    }
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 207, 160, 0.72);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn, .ghost-btn, .primary-btn {
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-btn, .ghost-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .lang-btn:hover, .ghost-btn:hover {
+      border-color: var(--border-strong);
+      background: rgba(232, 207, 160, 0.1);
+    }
+    .primary-btn {
+      background: var(--platinum);
+      color: #080b12;
+      border: none;
+      font-weight: 600;
+      box-shadow: 0 6px 26px rgba(232, 207, 160, 0.22);
+    }
+    .primary-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 32px rgba(232, 207, 160, 0.34);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 42px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(232, 207, 160, 0.07);
+      color: var(--champagne);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.85rem);
+      line-height: 1.15;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      background: var(--platinum);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 18px;
+    }
+    .hero p.lead {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.55vw, 1.14rem);
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    /* Interactive Cinema Stage */
+    .stage-shell {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background: #03050a;
+      overflow: hidden;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(232, 207, 160, 0.08) inset;
+    }
+    .stage-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #020308;
+    }
+    canvas#cinemaCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .stage-hud-top {
+      position: absolute;
+      top: 16px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: rgba(232, 238, 248, 0.78);
+      text-transform: uppercase;
+    }
+    .hud-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(5, 8, 16, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+    }
+    .stage-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: rgba(9, 13, 23, 0.92);
+      border-top: 1px solid var(--border);
+    }
+    .act-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .act-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .act-btn.active {
+      background: rgba(232, 207, 160, 0.16);
+      border-color: var(--border-strong);
+      color: var(--champagne);
+    }
+    .act-btn:hover { color: var(--text); }
+    .playback-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+      justify-content: flex-end;
+    }
+    .timeline {
+      width: min(240px, 42vw);
+      accent-color: #e8cfa0;
+      cursor: pointer;
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0 18px;
+    }
+    .section-head {
+      margin-bottom: 30px;
+    }
+    .section-tag {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Cards grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .card-num {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--champagne);
+      letter-spacing: 0.14em;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* CLI & Install panel */
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(232, 207, 160, 0.13);
+      border-color: var(--border-strong);
+      color: var(--champagne);
+    }
+    .code-body {
+      padding: 18px 20px;
+      position: relative;
+    }
+    .code-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+    pre.code-block {
+      background: rgba(2, 4, 9, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 16px 84px 16px 16px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      color: #dbe8ff;
+      position: relative;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--champagne); color: var(--champagne); }
+
+    /* Accordion pitfalls */
+    .pitfall-list {
+      display: grid;
+      gap: 10px;
+    }
+    details.pitfall {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    details.pitfall[open] {
+      border-color: var(--border-strong);
+    }
+    details.pitfall summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    details.pitfall summary::-webkit-details-marker { display: none; }
+    details.pitfall summary::after {
+      content: "+";
+      color: var(--champagne);
+      font-family: var(--mono);
+      font-size: 1.1rem;
+    }
+    details.pitfall[open] summary::after { content: "−"; }
+    details.pitfall p {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.91rem;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 76px;
+      padding: 34px 0 54px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a:hover { color: var(--champagne); }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .stage-hud-top { font-size: 0.66rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>NATURE OR NOTHING · SKILL</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#demo" data-i18n="nav_demo">实时光绘预览</a>
+        <a href="#laws" data-i18n="nav_laws">六大铁律</a>
+        <a href="#pipeline" data-i18n="nav_pipeline">五步管线</a>
+        <a href="#install" data-i18n="nav_install">一键安装</a>
+        <a href="#pitfalls" data-i18n="nav_pitfalls">避坑复盘</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN / 中文</button>
+        <a class="primary-btn" href="https://github.com/yutianchenc-create/nature-or-nothing-skill" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="demo">
+      <div class="eyebrow" data-i18n="eyebrow">AI AGENT SKILL · PROCEDURAL CINEMA ENGINE · MIT LICENSE</div>
+      <h1 data-i18n="hero_title">Nature or Nothing 模仿技能</h1>
+      <p class="lead" data-i18n="hero_lead">
+        面向 AI Agent 与视频创作者的企业级品牌 / 校徽渐进光绘宣传片工作流。深度融合奔驰《Nature or Nothing》自然几何构图、奥迪豪车商业片液态白金与钻石星芒质感，用官方 100% 零畸变标识、实时活画面着色器与音频先行卡点工程，从自然风景一步步构筑震撼徽标。
+      </p>
+      <div class="hero-cta">
+        <a class="primary-btn" href="#install" data-i18n="cta_install">一键安装为 Agent Skill</a>
+        <a class="ghost-btn" href="https://github.com/yutianchenc-create/nature-or-nothing-skill/blob/main/SKILL.md" target="_blank" rel="noopener" data-i18n="cta_skill">阅读 SKILL.md</a>
+        <a class="ghost-btn" href="https://github.com/yutianchenc-create/nature-or-nothing-skill/releases" target="_blank" rel="noopener" data-i18n="cta_release">查看 Releases</a>
+      </div>
+
+      <div class="stage-shell">
+        <div class="stage-aspect">
+          <canvas id="cinemaCanvas" width="1280" height="720"></canvas>
+          <div class="stage-hud-top">
+            <span class="hud-pill" id="actHudLabel">ACT I · COSMIC DUAL-TIP HAIRLINES</span>
+            <span class="hud-pill" id="timeHudLabel">00.00s / 16.00s · 60 FPS LIVE</span>
+          </div>
+        </div>
+        <div class="stage-controls">
+          <div class="act-tabs" role="tablist">
+            <button class="act-btn active" data-act="0" data-i18n="act_1">第一幕 · 宇宙月相双端细丝</button>
+            <button class="act-btn" data-act="1" data-i18n="act_2">第二幕 · 烟雨细丝与水波</button>
+            <button class="act-btn" data-act="2" data-i18n="act_3">第三幕 · 实景化形凝结笔画</button>
+            <button class="act-btn" data-act="3" data-i18n="act_4">第四幕 · 钻石星芒白金落版</button>
+          </div>
+          <div class="playback-bar">
+            <button class="ghost-btn" id="playToggle" type="button" style="padding:6px 14px;font-size:0.8rem;">Pause</button>
+            <input class="timeline" id="timelineSlider" type="range" min="0" max="1600" value="0" aria-label="Cinema timeline" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="laws">
+      <div class="section-head">
+        <span class="section-tag">AESTHETIC &amp; ENGINEERING GUARDRAILS</span>
+        <h2 data-i18n="laws_title">不可违背的六大审美与工程铁律</h2>
+        <p data-i18n="laws_desc">从多轮高端品牌与高校宣传片实战中沉淀出的硬约束，确保生成的每一帧都远离廉价 PPT 感与 AI 乱码幻觉。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-num">LAW 01</span>
+          <h3 data-i18n="law1_t">官方标识 100% 零幻觉</h3>
+          <p data-i18n="law1_d">严禁 AI 生图/生视频直接生成校徽或汉字。必须对官方高清 RGBA 标识超采样至 2K，按色相、极坐标半径与投影谷值程序化无损拆解为独立图层掩码与有序矢量路径。</p>
+        </article>
+        <article class="card">
+          <span class="card-num">LAW 02</span>
+          <h3 data-i18n="law2_t">绝不拿白底贴片糊盖实景建筑</h3>
+          <p data-i18n="law2_d">在任何实景地标镜头之上，标识必须保持镂空透底的纯白/液态白金发光形态让建筑自由呼吸；全彩实色徽章只在纯净黑曜丝绸棚拍落版中蜕变亮相。</p>
+        </article>
+        <article class="card">
+          <span class="card-num">LAW 03</span>
+          <h3 data-i18n="law3_t">极细双端光丝优于粗重白圈</h3>
+          <p data-i18n="law3_d">摒弃笨重厚白环，改用亚像素反走样矢量细线（4.2px / 1.9px / 3.2px / 1.5px），由圆顶/底向两侧对称双端延展，配珍珠光点、星尘拖尾与四角香槟钻石十字星芒。</p>
+        </article>
+        <article class="card">
+          <span class="card-num">LAW 04</span>
+          <h3 data-i18n="law4_t">徽标锚点稳如磐石，镜头克制高级</h3>
+          <p data-i18n="law4_d">背景以克制的缓推缓拉（Dolly Push-Pull）、入镜 0.24s 光学移焦（Rack Focus）与边缘浅景深制造高级纵深感，但严禁让校徽主体跟着剧烈狂缩狂放或高频抖动。</p>
+        </article>
+        <article class="card">
+          <span class="card-num">LAW 05</span>
+          <h3 data-i18n="law5_t">实景化形凝结非圆形笔画</h3>
+          <p data-i18n="law5_d">打破“风景只能凑圆圈”的套路：通过 Scene-to-Stroke 贝塞尔光丝抽离，让运河水脉收缩为竖笔、拱廊光束塌缩为斜笔、实拍石刻文字腾空飞入徽标。</p>
+        </article>
+        <article class="card">
+          <span class="card-num">LAW 06</span>
+          <h3 data-i18n="law6_t">音频先行 · 16 帧快检 · 反向解码验收</h3>
+          <p data-i18n="law6_d">先锁 BGM 节拍与静音呼吸低谷，前 30%–35% 纯几何零文字慢燃悬念；每次迭代先跑 15 秒 16 帧拼图核验，全量渲染后用 ffprobe 与反向解码帧表确认零瑕疵。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <div class="section-head">
+        <span class="section-tag">BEAT-FIRST PROCEDURAL PIPELINE</span>
+        <h2 data-i18n="pipe_title">五步标准化 CLI 制作管线</h2>
+        <p data-i18n="pipe_desc">开箱即用的单文件 Python 引擎 <code>scripts/nature_or_nothing_pipeline.py</code>，零中间图磁盘占用，直接通过管道输出高码率 16:9 电影母版。</p>
+      </div>
+      <div class="panel">
+        <div class="tab-row" id="cliTabs">
+          <button class="tab-btn active" data-cli="doctor">1. doctor</button>
+          <button class="tab-btn" data-cli="bgm">2. analyze-bgm</button>
+          <button class="tab-btn" data-cli="emblem">3. decompose-emblem</button>
+          <button class="tab-btn" data-cli="calib">4. calibrate-plate</button>
+          <button class="tab-btn" data-cli="preview">5. preview</button>
+          <button class="tab-btn" data-cli="render">6. render &amp; verify</button>
+        </div>
+        <div class="code-body">
+          <p class="code-desc" id="cliDesc"></p>
+          <pre class="code-block"><code id="cliCode"></code><button class="copy-btn" data-copy-target="cliCode" type="button">Copy</button></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="section-head">
+        <span class="section-tag">INSTALL AS AI AGENT SKILL</span>
+        <h2 data-i18n="inst_title">一键安装到你的 AI Agent</h2>
+        <p data-i18n="inst_desc">兼容 Antigravity / Gemini、Codex、Claude Code 与 OpenClaw，自动发现仓库根目录的 <code>SKILL.md</code> 规范。</p>
+      </div>
+      <div class="panel">
+        <div class="tab-row" id="instTabs">
+          <button class="tab-btn active" data-inst="ps">Windows PowerShell</button>
+          <button class="tab-btn" data-inst="sh">macOS / Linux</button>
+          <button class="tab-btn" data-inst="git">Git Clone</button>
+        </div>
+        <div class="code-body">
+          <p class="code-desc" id="instDesc"></p>
+          <pre class="code-block"><code id="instCode"></code><button class="copy-btn" data-copy-target="instCode" type="button">Copy</button></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="pitfalls">
+      <div class="section-head">
+        <span class="section-tag">BATTLE-TESTED ENGINEERING NOTES</span>
+        <h2 data-i18n="pit_title">实战沉淀的核心避坑复盘</h2>
+        <p data-i18n="pit_desc">每一个细节都来自真实出片与逐帧放大排查后的工程修复。</p>
+      </div>
+      <div class="pitfall-list">
+        <details class="pitfall" open>
+          <summary data-i18n="pit1_q">1. 为什么钻石十字星芒会出现半透明“矩形方块边”？</summary>
+          <p data-i18n="pit1_a">直接在有限 ROI 矩形块上叠加高斯/指数星芒而未乘径向平缓衰减窗时，星芒拖尾在 ROI 边缘会被硬截断。必须在贴片边界施加 Smoothstep 径向窗函数（边缘严格归零），让星芒像真实镜头光学一样丝滑消隐。</p>
+        </details>
+        <details class="pitfall">
+          <summary data-i18n="pit2_q">2. 为什么实景化形光丝汇入文字时容易把字体烧糊？</summary>
+          <p data-i18n="pit2_a">如果 20+ 条高亮光丝在 <code>t = 1.0</code> 汇聚到同一区域时仍全亮叠加，会把高光拉爆。必须使用钟形包络 <code>sin(π·p)</code>：中段最亮、逼近落点时平滑收敛淡出，同时把清晰锐利的白金文字交接给本体层。</p>
+        </details>
+        <details class="pitfall">
+          <summary data-i18n="pit3_q">3. 为什么多图层分别高斯模糊叠加既慢又脏？</summary>
+          <p data-i18n="pit3_a">把外环、内环、中心图形、铭文先合并到同一张 <code>white_canvas</code>，再执行一次统一单通道泛光（Single-pass Liquid Platinum Bevel + Halo），渲染速度直接提升 3 倍，且绝不会出现多次泛光叠加导致的发灰脏边。</p>
+        </details>
+        <details class="pitfall">
+          <summary data-i18n="pit4_q">4. 为什么静态高清 AI 电影图直接放进视频会像“PPT 幻灯片”？</summary>
+          <p data-i18n="pit4_a">通过场景专属 Living-Cinema 着色器注入真实微运动：烟雨古桥叠加三层景深斜落细雨丝 + 河面椭圆落水涟漪 + 薄雾；俯拍荷塘注入径向扩散同心波纹；穹顶/林荫注入丁达尔体积光束；再配合入镜 0.24s 光学移焦与克制 Dolly 推拉，即可化静为动。</p>
+        </details>
+        <details class="pitfall">
+          <summary data-i18n="pit5_q">5. 如何杜绝繁体/生僻中文字体在落版渲染成方块乱码（□）？</summary>
+          <p data-i18n="pit5_a">切勿硬编码单一字体。应按“繁/简衬线楷宋优先 + 黑体兜底”探测系统字体库，并对待渲染字符做字形可用性检查；更佳方案是直接从官方高清矢量标识提取原版校名/品牌字。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>Nature or Nothing 模仿技能 · Open-sourced under MIT License · Zero copyrighted assets included.</div>
+      <div class="footer-links">
+        <a href="https://github.com/yutianchenc-create/nature-or-nothing-skill" target="_blank" rel="noopener">Repository</a>
+        <a href="https://github.com/yutianchenc-create/nature-or-nothing-skill/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+        <a href="https://github.com/yutianchenc-create/nature-or-nothing-skill/blob/main/docs/workflow-and-pitfalls.md" target="_blank" rel="noopener">Workflow Guide</a>
+        <a href="https://github.com/yutianchenc-create/nature-or-nothing-skill/releases" target="_blank" rel="noopener">Releases</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Bilingual Content ----------
+    const I18N = {
+      zh: {
+        nav_demo: "实时光绘预览",
+        nav_laws: "六大铁律",
+        nav_pipeline: "五步管线",
+        nav_install: "一键安装",
+        nav_pitfalls: "避坑复盘",
+        eyebrow: "AI AGENT SKILL · PROCEDURAL CINEMA ENGINE · MIT LICENSE",
+        hero_title: "Nature or Nothing 模仿技能",
+        hero_lead: "面向 AI Agent 与视频创作者的企业级品牌 / 校徽渐进光绘宣传片工作流。深度融合奔驰《Nature or Nothing》自然几何构图、奥迪豪车商业片液态白金与钻石星芒质感，用官方 100% 零畸变标识、实时活画面着色器与音频先行卡点工程，从自然风景一步步构筑震撼徽标。",
+        cta_install: "一键安装为 Agent Skill",
+        cta_skill: "阅读 SKILL.md",
+        cta_release: "查看 Releases",
+        act_1: "第一幕 · 宇宙月相双端细丝",
+        act_2: "第二幕 · 烟雨细丝与水波",
+        act_3: "第三幕 · 实景化形凝结笔画",
+        act_4: "第四幕 · 钻石星芒白金落版",
+        laws_title: "不可违背的六大审美与工程铁律",
+        laws_desc: "从多轮高端品牌与高校宣传片实战中沉淀出的硬约束，确保生成的每一帧都远离廉价 PPT 感与 AI 乱码幻觉。",
+        law1_t: "官方标识 100% 零幻觉",
+        law1_d: "严禁 AI 生图/生视频直接生成校徽或汉字。必须对官方高清 RGBA 标识超采样至 2K，按色相、极坐标半径与投影谷值程序化无损拆解为独立图层掩码与有序矢量路径。",
+        law2_t: "绝不拿白底贴片糊盖实景建筑",
+        law2_d: "在任何实景地标镜头之上，标识必须保持镂空透底的纯白/液态白金发光形态让建筑自由呼吸；全彩实色徽章只在纯净黑曜丝绸棚拍落版中蜕变亮相。",
+        law3_t: "极细双端光丝优于粗重白圈",
+        law3_d: "摒弃笨重厚白环，改用亚像素反走样矢量细线（4.2px / 1.9px / 3.2px / 1.5px），由圆顶/底向两侧对称双端延展，配珍珠光点、星尘拖尾与四角香槟钻石十字星芒。",
+        law4_t: "徽标锚点稳如磐石，镜头克制高级",
+        law4_d: "背景以克制的缓推缓拉（Dolly Push-Pull）、入镜 0.24s 光学移焦（Rack Focus）与边缘浅景深制造高级纵深感，但严禁让校徽主体跟着剧烈狂缩狂放或高频抖动。",
+        law5_t: "实景化形凝结非圆形笔画",
+        law5_d: "打破“风景只能凑圆圈”的套路：通过 Scene-to-Stroke 贝塞尔光丝抽离，让运河水脉收缩为竖笔、拱廊光束塌缩为斜笔、实拍石刻文字腾空飞入徽标。",
+        law6_t: "音频先行 · 16 帧快检 · 反向解码验收",
+        law6_d: "先锁 BGM 节拍与静音呼吸低谷，前 30%–35% 纯几何零文字慢燃悬念；每次迭代先跑 15 秒 16 帧拼图核验，全量渲染后用 ffprobe 与反向解码帧表确认零瑕疵。",
+        pipe_title: "五步标准化 CLI 制作管线",
+        pipe_desc: "开箱即用的单文件 Python 引擎 scripts/nature_or_nothing_pipeline.py，零中间图磁盘占用，直接通过管道输出高码率 16:9 电影母版。",
+        inst_title: "一键安装到你的 AI Agent",
+        inst_desc: "兼容 Antigravity / Gemini、Codex、Claude Code 与 OpenClaw，自动发现仓库根目录的 SKILL.md 规范。",
+        pit_title: "实战沉淀的核心避坑复盘",
+        pit_desc: "每一个细节都来自真实出片与逐帧放大排查后的工程修复。",
+        pit1_q: "1. 为什么钻石十字星芒会出现半透明“矩形方块边”？",
+        pit1_a: "直接在有限 ROI 矩形块上叠加高斯/指数星芒而未乘径向平缓衰减窗时，星芒拖尾在 ROI 边缘会被硬截断。必须在贴片边界施加 Smoothstep 径向窗函数（边缘严格归零），让星芒像真实镜头光学一样丝滑消隐。",
+        pit2_q: "2. 为什么实景化形光丝汇入文字时容易把字体烧糊？",
+        pit2_a: "如果 20+ 条高亮光丝在 t = 1.0 汇聚到同一区域时仍全亮叠加，会把高光拉爆。必须使用钟形包络 sin(π·p)：中段最亮、逼近落点时平滑收敛淡出，同时把清晰锐利的白金文字交接给本体层。",
+        pit3_q: "3. 为什么多图层分别高斯模糊叠加既慢又脏？",
+        pit3_a: "把外环、内环、中心图形、铭文先合并到同一张 white_canvas，再执行一次统一单通道泛光（Single-pass Liquid Platinum Bevel + Halo），渲染速度直接提升 3 倍，且绝不会出现多次泛光叠加导致的发灰脏边。",
+        pit4_q: "4. 为什么静态高清 AI 电影图直接放进视频会像“PPT 幻灯片”？",
+        pit4_a: "通过场景专属 Living-Cinema 着色器注入真实微运动：烟雨古桥叠加三层景深斜落细雨丝 + 河面椭圆落水涟漪 + 薄雾；俯拍荷塘注入径向扩散同心波纹；穹顶/林荫注入丁达尔体积光束；再配合入镜 0.24s 光学移焦与克制 Dolly 推拉，即可化静为动。",
+        pit5_q: "5. 如何杜绝繁体/生僻中文字体在落版渲染成方块乱码（□）？",
+        pit5_a: "切勿硬编码单一字体。应按“繁/简衬线楷宋优先 + 黑体兜底”探测系统字体库，并对待渲染字符做字形可用性检查；更佳方案是直接从官方高清矢量标识提取原版校名/品牌字。"
+      },
+      en: {
+        nav_demo: "Live Preview",
+        nav_laws: "Six Iron Laws",
+        nav_pipeline: "5-Step Pipeline",
+        nav_install: "Install",
+        nav_pitfalls: "Pitfalls",
+        eyebrow: "AI AGENT SKILL · PROCEDURAL CINEMA ENGINE · MIT LICENSE",
+        hero_title: "Nature or Nothing Skill",
+        hero_lead: "An enterprise-grade AI Agent Skill & procedural Python cinema pipeline for Mercedes-Benz 'Nature or Nothing' and Audi luxury style brand & university emblem films — combining 100% zero-hallucination official logo decomposition, living-cinema VFX shaders, and beat-locked montage.",
+        cta_install: "Install Agent Skill",
+        cta_skill: "Read SKILL.md",
+        cta_release: "View Releases",
+        act_1: "Act I · Lunar Dual-Tip Hairlines",
+        act_2: "Act II · Misty Rain & Ripples",
+        act_3: "Act III · Scene-to-Stroke Morph",
+        act_4: "Act IV · Diamond Glint & Finale",
+        laws_title: "Six Non-Negotiable Aesthetic & Engineering Laws",
+        laws_desc: "Hard guardrails distilled from real commercial emblem film iterations so every frame avoids slide-show stiffness and AI logo hallucinations.",
+        law1_t: "Zero-Hallucination Official Emblem",
+        law1_d: "Never let image/video models draw official logos or typography. Upsample official RGBA artwork to 2K and decompose rings, strokes, and ordered sub-pixel contour paths procedurally.",
+        law2_t: "Never Slap Opaque Badges Over Architecture",
+        law2_d: "Keep the emblem as luminous, hollow liquid-platinum filigree over real landscapes and landmarks; reserve the full-color beveled badge strictly for the obsidian silk studio finale.",
+        law3_t: "Ultra-Slim Dual-Tip Hairlines Beat Thick Rings",
+        law3_d: "Replace clumsy white circles with razor-sharp anti-aliased vector hairlines expanding symmetrically from top/bottom with pearlescent tips, stardust wakes, and 4-point champagne diamond glints.",
+        law4_t: "Rock-Solid Emblem Anchor, Restrained Camera",
+        law4_d: "Use gentle dolly push-pull, 0.24s optical rack-focus on cut-in, and shallow peripheral bokeh — never violently scale or jitter the emblem itself.",
+        law5_t: "Morph Scenery Into Non-Circular Strokes",
+        law5_d: "Break the 'circles-only' trap: collapse canal light rivers into vertical strokes, arcade shafts into diagonals, and launch carved stone inscriptions along Bézier paths directly into the emblem.",
+        law6_t: "Beat-First · 16-Frame Preview · Reverse Decode QC",
+        law6_d: "Analyze BGM beats & silence valleys first; build pure-geometry suspense for the opening 30–35%; verify 16-frame grids in 15s before full pipe-rendered H.264 masters and ffprobe reverse-decode QC.",
+        pipe_title: "Standard 5-Step CLI Cinema Pipeline",
+        pipe_desc: "A self-contained Python engine (scripts/nature_or_nothing_pipeline.py) streaming frames directly into FFmpeg with zero intermediate PNG clutter.",
+        inst_title: "One-Command AI Agent Skill Setup",
+        inst_desc: "Works out of the box with Antigravity / Gemini, Codex, Claude Code, and OpenClaw via the root SKILL.md specification.",
+        pit_title: "Battle-Tested Production Pitfalls & Fixes",
+        pit_desc: "Every engineering fix learned from frame-by-frame zoom inspection.",
+        pit1_q: "1. Why do 4-point diamond glints sometimes show rectangular seams?",
+        pit1_a: "Evaluating optical star rays inside a finite ROI patch without radial windowing hard-clips the tails. Multiply every patch by a radial Smoothstep window tapering strictly to 0.0 at patch edges.",
+        pit2_q: "2. Why do converging morph ribbons overexpose strokes at arrival?",
+        pit2_a: "Summing 20+ luminous ribbons at full intensity at t=1.0 clips highlights. Modulate brightness with a bell envelope sin(π·p) so ribbons peak mid-flight and hand off cleanly to crisp emblem pixels.",
+        pit3_q: "3. Why is per-layer Gaussian bloom both slower and dirtier?",
+        pit3_a: "Composite outer rings, inner rings, strokes, and inscriptions onto a unified white_canvas first, then run a single-pass bevel + halo pass for 3× faster rendering and pristine highlight roll-off.",
+        pit4_q: "4. How do you make static AI cinema plates feel like real motion footage?",
+        pit4_a: "Layer physically motivated living-cinema shaders: 3-depth diagonal rain streaks with elliptical splash ripples, radial pond waves, volumetric God Rays, 0.24s optical rack-focus, and subtle dolly depth.",
+        pit5_q: "5. How do you prevent missing-glyph tofu boxes in CJK finale titles?",
+        pit5_a: "Probe ordered serif/sans CJK system font stacks and validate glyph coverage before drawing, or extract official brand lockups directly from high-resolution vector artwork."
+      }
+    };
+
+    const CLI_ITEMS = {
+      doctor: {
+        zh: "检测 Python、OpenCV、NumPy、Pillow、SciPy 以及本机 FFmpeg / ffprobe 是否就绪。",
+        en: "Verify Python, OpenCV, NumPy, Pillow, SciPy, and FFmpeg / ffprobe availability.",
+        cmd: "python scripts/nature_or_nothing_pipeline.py doctor"
+      },
+      bgm: {
+        zh: "提取 BGM 响度包络，自动识别节拍网格、静音屏息低谷与最强副歌爆发点（毫秒级）。",
+        en: "Analyze BGM energy envelope to locate beat grids, breath valleys, and climax impact timestamps.",
+        cmd: "python scripts/nature_or_nothing_pipeline.py analyze-bgm path/to/bgm.wav --out work/beats.json"
+      },
+      emblem: {
+        zh: "将官方高清 RGBA 圆形校徽/徽标超采样至 2K，无损拆解外环、内环、中心元素及亚像素有序矢量路径。",
+        en: "Upsample an official circular RGBA emblem to 2K and decompose rings, strokes, and sub-pixel contour paths.",
+        cmd: "python scripts/nature_or_nothing_pipeline.py decompose-emblem path/to/official_logo.png work/emblem"
+      },
+      calib: {
+        zh: "在场景母版上叠加精确同心标尺，确认圆形地标与校徽环半径 1:1 严丝合缝。",
+        en: "Overlay concentric calibration rings on any plate to guarantee 1:1 emblem-to-scene alignment.",
+        cmd: "python scripts/nature_or_nothing_pipeline.py calibrate-plate path/to/scene.jpg work/calib.jpg --fx 0.50 --fy 0.50 --r1 0.275"
+      },
+      preview: {
+        zh: "15 秒内极速渲染 16 帧全片关键帧质检拼图，先确认构图、色调与对位再全量出片。",
+        en: "Render a 16-frame storyboard QC contact sheet in ~15s before committing to full master render.",
+        cmd: "python scripts/nature_or_nothing_pipeline.py preview examples/sample_storyboard.json work/preview_16x9.jpg"
+      },
+      render: {
+        zh: "通过 stdin 管道将 16:9 逐帧直喂 FFmpeg 输出高码率 H.264 MP4（CRF 14），并执行 ffprobe + 反向解码验片。",
+        en: "Stream frames directly to FFmpeg (CRF 14 H.264) and verify with ffprobe + reverse-decode frame sheet.",
+        cmd: "python scripts/nature_or_nothing_pipeline.py render examples/sample_storyboard.json deliver/master_16x9.mp4 --crf 14\npython scripts/nature_or_nothing_pipeline.py verify deliver/master_16x9.mp4 work/final_qc.jpg"
+      }
+    };
+
+    const INST_ITEMS = {
+      ps: {
+        zh: "Windows PowerShell 一键从 GitHub 克隆并安装到 Antigravity / Gemini、Codex 或 Claude Code 技能目录：",
+        en: "One-line Windows PowerShell installer directly from GitHub:",
+        cmd: "irm https://raw.githubusercontent.com/yutianchenc-create/nature-or-nothing-skill/main/install.ps1 | iex"
+      },
+      sh: {
+        zh: "macOS / Linux 一键安装脚本（自动写入 ~/.gemini/config/skills/nature-or-nothing-skill）：",
+        en: "One-line macOS / Linux installer:",
+        cmd: "curl -fsSL https://raw.githubusercontent.com/yutianchenc-create/nature-or-nothing-skill/main/install.sh | bash"
+      },
+      git: {
+        zh: "手动使用 git clone 安装到本地技能目录并安装 Python 依赖：",
+        en: "Clone manually into your preferred AI Agent skills directory:",
+        cmd: "git clone https://github.com/yutianchenc-create/nature-or-nothing-skill.git ~/.gemini/config/skills/nature-or-nothing-skill\ncd ~/.gemini/config/skills/nature-or-nothing-skill && pip install -r requirements.txt"
+      }
+    };
+
+    let currentLang = "zh";
+    let currentCli = "doctor";
+    let currentInst = "ps";
+
+    function renderText() {
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      document.getElementById("cliDesc").textContent = CLI_ITEMS[currentCli][currentLang];
+      document.getElementById("cliCode").textContent = CLI_ITEMS[currentCli].cmd;
+      document.getElementById("instDesc").textContent = INST_ITEMS[currentInst][currentLang];
+      document.getElementById("instCode").textContent = INST_ITEMS[currentInst].cmd;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "zh" ? "en" : "zh";
+      renderText();
+    });
+
+    document.querySelectorAll("#cliTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#cliTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCli = btn.dataset.cli;
+        renderText();
+      });
+    });
+
+    document.querySelectorAll("#instTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#instTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentInst = btn.dataset.inst;
+        renderText();
+      });
+    });
+
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copyTarget);
+        if (!target) return;
+        try {
+          await navigator.clipboard.writeText(target.textContent);
+          const prev = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(() => { btn.textContent = prev; }, 1400);
+        } catch {
+          btn.textContent = "Select & Ctrl+C";
+        }
+      });
+    });
+
+    renderText();
+
+    // ---------- Live Interactive Nature-or-Nothing Cinema Canvas ----------
+    const canvas = document.getElementById("cinemaCanvas");
+    const ctx = canvas.getContext("2d");
+    const actHud = document.getElementById("actHudLabel");
+    const timeHud = document.getElementById("timeHudLabel");
+    const slider = document.getElementById("timelineSlider");
+    const playToggle = document.getElementById("playToggle");
+    const actButtons = Array.from(document.querySelectorAll(".act-btn"));
+
+    const TOTAL_DUR = 16.0;
+    let simTime = 0;
+    let playing = true;
+    let lastTs = performance.now();
+    let pointer = { x: 0.5, y: 0.5 };
+
+    canvas.addEventListener("mousemove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = (e.clientX - r.left) / r.width;
+      pointer.y = (e.clientY - r.top) / r.height;
+    });
+
+    actButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.act);
+        simTime = idx * 4.0 + 0.05;
+        slider.value = Math.round(simTime * 100);
+      });
+    });
+
+    slider.addEventListener("input", () => {
+      simTime = Number(slider.value) / 100;
+    });
+
+    playToggle.addEventListener("click", () => {
+      playing = !playing;
+      playToggle.textContent = playing ? "Pause" : "Play";
+    });
+
+    // Seeded deterministic PRNG for stars, rain & stardust
+    function rng(seed) {
+      let s = seed >>> 0;
+      return () => {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    const rGen = rng(2026);
+    const stars = Array.from({ length: 140 }, () => ({
+      x: rGen(),
+      y: rGen(),
+      r: 0.5 + rGen() * 1.4,
+      a: 0.25 + rGen() * 0.75,
+      tw: rGen() * Math.PI * 2
+    }));
+
+    const raindrops = Array.from({ length: 130 }, () => ({
+      x: rGen(),
+      y: rGen(),
+      len: 14 + rGen() * 28,
+      spd: 0.55 + rGen() * 0.85,
+      alpha: 0.09 + rGen() * 0.22
+    }));
+
+    const ripples = Array.from({ length: 16 }, (_, i) => ({
+      x: 0.14 + rGen() * 0.72,
+      y: 0.56 + rGen() * 0.36,
+      phase: i / 16
+    }));
+
+    function smoothstep(a, b, x) {
+      const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function drawDiamondGlint(x, y, size, intensity) {
+      if (intensity <= 0.01) return;
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      // Soft warm champagne core
+      const g = ctx.createRadialGradient(x, y, 0, x, y, size * 0.75);
+      g.addColorStop(0, `rgba(255, 252, 240, ${Math.min(1, intensity)})`);
+      g.addColorStop(0.25, `rgba(246, 224, 178, ${intensity * 0.55})`);
+      g.addColorStop(0.65, `rgba(170, 208, 255, ${intensity * 0.16})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, size * 0.75, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 4-point Audi diamond rays (tapered, zero square seam)
+      const drawRay = (angle, len, width, alpha) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        const rg = ctx.createLinearGradient(-len, 0, len, 0);
+        rg.addColorStop(0, "rgba(255,244,216,0)");
+        rg.addColorStop(0.42, `rgba(244,225,186,${alpha * 0.45})`);
+        rg.addColorStop(0.5, `rgba(255,255,255,${alpha})`);
+        rg.addColorStop(0.58, `rgba(244,225,186,${alpha * 0.45})`);
+        rg.addColorStop(1, "rgba(255,244,216,0)");
+        ctx.fillStyle = rg;
+        ctx.beginPath();
+        ctx.moveTo(-len, 0);
+        ctx.quadraticCurveTo(0, -width, len, 0);
+        ctx.quadraticCurveTo(0, width, -len, 0);
+        ctx.fill();
+        ctx.restore();
+      };
+
+      drawRay(0, size * 1.45, Math.max(1.2, size * 0.045), intensity * 0.95);
+      drawRay(Math.PI / 2, size * 1.15, Math.max(1.1, size * 0.04), intensity * 0.85);
+      drawRay(Math.PI / 4, size * 0.52, Math.max(0.8, size * 0.025), intensity * 0.35);
+      drawRay(-Math.PI / 4, size * 0.52, Math.max(0.8, size * 0.025), intensity * 0.35);
+      ctx.restore();
+    }
+
+    function drawDualTipArc(cx, cy, radius, progress, lineWidth, alpha, showTips = true) {
+      if (progress <= 0.001) return;
+      const p = Math.min(1, progress);
+      const start = -Math.PI / 2;
+      const sweep = Math.PI * p;
+
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+
+      // Soft outer halo
+      ctx.strokeStyle = `rgba(176, 212, 255, ${alpha * 0.28})`;
+      ctx.lineWidth = lineWidth * 3.4;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, start - sweep, start + sweep);
+      ctx.stroke();
+
+      // Razor-sharp platinum hairline
+      ctx.strokeStyle = `rgba(250, 252, 255, ${alpha})`;
+      ctx.lineWidth = lineWidth;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, start - sweep, start + sweep);
+      ctx.stroke();
+
+      if (showTips && p < 0.995) {
+        const aL = start - sweep;
+        const aR = start + sweep;
+        const lx = cx + Math.cos(aL) * radius;
+        const ly = cy + Math.sin(aL) * radius;
+        const rx = cx + Math.cos(aR) * radius;
+        const ry = cy + Math.sin(aR) * radius;
+        drawDiamondGlint(lx, ly, 26, alpha * 0.92);
+        drawDiamondGlint(rx, ry, 26, alpha * 0.92);
+      }
+      ctx.restore();
+    }
+
+    function drawFrame(t) {
+      const W = canvas.width;
+      const H = canvas.height;
+      const cx = W * 0.5 + (pointer.x - 0.5) * 14;
+      const cy = H * 0.5 + (pointer.y - 0.5) * 10;
+      const R1 = H * 0.34;
+      const R2 = H * 0.23;
+
+      const actIdx = Math.min(3, Math.floor(t / 4.0));
+      const local = (t - actIdx * 4.0) / 4.0;
+
+      const actNames = [
+        "ACT I · COSMIC DUAL-TIP HAIRLINES",
+        "ACT II · JIANGNAN MISTY RAIN & RIPPLES",
+        "ACT III · SCENE-TO-STROKE CONVERGENCE",
+        "ACT IV · DIAMOND GLINT & PLATINUM FINALE"
+      ];
+      actHud.textContent = actNames[actIdx];
+      timeHud.textContent = `${t.toFixed(2).padStart(5, "0")}s / 16.00s · LIVE PROCEDURAL`;
+      actButtons.forEach((b, i) => b.classList.toggle("active", i === actIdx));
+
+      // Background base
+      ctx.clearRect(0, 0, W, H);
+      const bg = ctx.createRadialGradient(cx, cy, R2 * 0.2, cx, cy, W * 0.72);
+      if (actIdx === 0) {
+        bg.addColorStop(0, "#101b30");
+        bg.addColorStop(0.55, "#060b16");
+        bg.addColorStop(1, "#020408");
+      } else if (actIdx === 1) {
+        bg.addColorStop(0, "#132433");
+        bg.addColorStop(0.58, "#08121b");
+        bg.addColorStop(1, "#03070b");
+      } else if (actIdx === 2) {
+        bg.addColorStop(0, "#191c2a");
+        bg.addColorStop(0.55, "#0a0d17");
+        bg.addColorStop(1, "#030408");
+      } else {
+        bg.addColorStop(0, "#1a1721");
+        bg.addColorStop(0.5, "#090a12");
+        bg.addColorStop(1, "#020306");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle starfield across all acts
+      stars.forEach((s) => {
+        const tw = 0.55 + 0.45 * Math.sin(t * 2.2 + s.tw);
+        ctx.fillStyle = `rgba(218, 232, 255, ${s.a * tw * (actIdx === 1 ? 0.25 : 0.65)})`;
+        ctx.beginPath();
+        ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // -------- ACT I: Lunar Crescent Rim + Dual-Tip Hairlines --------
+      if (actIdx === 0) {
+        // 3D lunar shadow sphere
+        const moonR = R1 * (0.985 + 0.015 * Math.sin(local * Math.PI));
+        const rimGrad = ctx.createRadialGradient(cx - moonR * 0.42, cy - moonR * 0.36, moonR * 0.25, cx, cy, moonR);
+        rimGrad.addColorStop(0, "rgba(180, 215, 255, 0.24)");
+        rimGrad.addColorStop(0.68, "rgba(38, 66, 108, 0.16)");
+        rimGrad.addColorStop(0.95, "rgba(195, 224, 255, 0.42)");
+        rimGrad.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = rimGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, moonR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dark lunar terminator
+        const shadowOffset = moonR * (0.28 - local * 0.18);
+        ctx.fillStyle = "rgba(3, 6, 12, 0.86)";
+        ctx.beginPath();
+        ctx.arc(cx + shadowOffset, cy + moonR * 0.08, moonR * 0.94, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dual-tip ultra-slim outer & companion rings
+        const pOuter = smoothstep(0.05, 0.88, local);
+        const pInner = smoothstep(0.32, 0.95, local);
+        drawDualTipArc(cx, cy, R1, pOuter, 2.2, 0.95, true);
+        drawDualTipArc(cx, cy, R1 - 9, pOuter * 0.96, 1.0, 0.58, false);
+        drawDualTipArc(cx, cy, R2, pInner, 1.4, 0.65, true);
+
+        // Fusion glint at bottom 6 o'clock
+        if (local > 0.84) {
+          const gInt = Math.sin(smoothstep(0.84, 1.0, local) * Math.PI);
+          drawDiamondGlint(cx, cy + R1, 68, gInt * 1.15);
+        }
+      }
+
+      // -------- ACT II: Jiangnan Misty Bridge + Rain + Water Ripples --------
+      if (actIdx === 1) {
+        // Waterline reflection symmetry
+        const waterY = cy;
+        ctx.save();
+        // Misty canal glow
+        const mist = ctx.createLinearGradient(0, waterY - 90, 0, waterY + 130);
+        mist.addColorStop(0, "rgba(130, 175, 200, 0)");
+        mist.addColorStop(0.5, "rgba(155, 198, 222, 0.13)");
+        mist.addColorStop(1, "rgba(15, 28, 40, 0)");
+        ctx.fillStyle = mist;
+        ctx.fillRect(0, waterY - 90, W, 220);
+
+        // Stone arch silhouette + mirror reflection completing the circle
+        ctx.strokeStyle = "rgba(182, 210, 228, 0.28)";
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R1 + 14, Math.PI, 0);
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(130, 172, 198, 0.16)";
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R1 + 14, 0, Math.PI);
+        ctx.stroke();
+
+        // Radial pond ripple rings expanding from center
+        for (let i = 0; i < 4; i++) {
+          const rp = ((local * 1.6 + i * 0.25) % 1);
+          const rr = R2 * 0.35 + rp * (R1 * 1.18);
+          const ra = (1 - rp) * 0.28;
+          ctx.strokeStyle = `rgba(175, 220, 245, ${ra})`;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rr, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Elliptical rain splash rings on river surface
+        ripples.forEach((rip) => {
+          const p = (t * 0.62 + rip.phase) % 1;
+          const rx = 6 + p * 36;
+          const ry = rx * 0.28;
+          ctx.strokeStyle = `rgba(195, 232, 250, ${(1 - p) * 0.32})`;
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.ellipse(rip.x * W, rip.y * H, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // 3-depth diagonal Jiangnan rain threads
+        raindrops.forEach((d) => {
+          const y = ((d.y + t * d.spd) % 1.15) * H - 40;
+          const x = ((d.x - t * d.spd * 0.12 + 2) % 1.1) * W;
+          ctx.strokeStyle = `rgba(210, 234, 252, ${d.alpha})`;
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x - d.len * 0.16, y + d.len);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // Persistent ultra-slim rings locked 1:1 to bridge arch + water mirror
+        drawDualTipArc(cx, cy, R1, 1.0, 2.0, 0.88, false);
+        drawDualTipArc(cx, cy, R1 - 9, 1.0, 1.0, 0.5, false);
+        drawDualTipArc(cx, cy, R2, smoothstep(0.05, 0.85, local), 1.6, 0.92, true);
+      }
+
+      // -------- ACT III: Scene-to-Stroke Convergence (Non-Circular Strokes) --------
+      if (actIdx === 2) {
+        drawDualTipArc(cx, cy, R1, 1.0, 1.9, 0.82, false);
+        drawDualTipArc(cx, cy, R1 - 9, 1.0, 0.95, 0.45, false);
+        drawDualTipArc(cx, cy, R2, 1.0, 1.5, 0.78, false);
+
+        // 6 Architectural/Canal light sources collapsing along Bezier ribbons into a central architectural crest
+        const sources = [
+          [W * 0.14, H * 0.88], [W * 0.86, H * 0.88],
+          [W * 0.18, H * 0.14], [W * 0.82, H * 0.14],
+          [W * 0.50, H * 0.94], [W * 0.50, H * 0.06]
+        ];
+        const targets = [
+          [cx - R2 * 0.42, cy + R2 * 0.34], [cx + R2 * 0.42, cy + R2 * 0.34],
+          [cx - R2 * 0.42, cy - R2 * 0.34], [cx + R2 * 0.42, cy - R2 * 0.34],
+          [cx, cy + R2 * 0.52], [cx, cy - R2 * 0.52]
+        ];
+
+        const pMorph = smoothstep(0.06, 0.76, local);
+        const bell = Math.sin(pMorph * Math.PI);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "screen";
+        sources.forEach((src, idx) => {
+          const dst = targets[idx];
+          const ctrlX = (src[0] + dst[0]) * 0.5 + (idx % 2 === 0 ? -70 : 70);
+          const ctrlY = (src[1] + dst[1]) * 0.5;
+
+          // Ribbon trail with bell-curve luminance (prevents clipping at arrival!)
+          if (bell > 0.02) {
+            ctx.strokeStyle = `rgba(232, 207, 160, ${bell * 0.55})`;
+            ctx.lineWidth = 2.0;
+            ctx.beginPath();
+            ctx.moveTo(src[0], src[1]);
+            ctx.quadraticCurveTo(ctrlX, ctrlY, dst[0], dst[1]);
+            ctx.stroke();
+
+            // Traveling laser photon
+            const u = pMorph;
+            const px = (1 - u) * (1 - u) * src[0] + 2 * (1 - u) * u * ctrlX + u * u * dst[0];
+            const py = (1 - u) * (1 - u) * src[1] + 2 * (1 - u) * u * ctrlY + u * u * dst[1];
+            drawDiamondGlint(px, py, 28, bell * 0.95);
+          }
+        });
+
+        // Crystallized geometric inner emblem strokes emerging cleanly
+        const strokeAlpha = smoothstep(0.45, 0.94, local);
+        if (strokeAlpha > 0.01) {
+          ctx.strokeStyle = `rgba(248, 250, 255, ${strokeAlpha})`;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          // Stylized symmetric architectural star-crest inside inner ring
+          ctx.moveTo(cx, cy - R2 * 0.62);
+          ctx.lineTo(cx + R2 * 0.46, cy + R2 * 0.36);
+          ctx.lineTo(cx - R2 * 0.46, cy + R2 * 0.36);
+          ctx.closePath();
+          ctx.moveTo(cx, cy - R2 * 0.62);
+          ctx.lineTo(cx, cy + R2 * 0.58);
+          ctx.moveTo(cx - R2 * 0.54, cy);
+          ctx.lineTo(cx + R2 * 0.54, cy);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // -------- ACT IV: Breath Blackout -> Audi Diamond Impact -> Platinum Silk Finale --------
+      if (actIdx === 3) {
+        // 0.00 - 0.10 brief breath blackout
+        if (local < 0.10) {
+          ctx.fillStyle = `rgba(2, 3, 6, ${0.88})`;
+          ctx.fillRect(0, 0, W, H);
+          return;
+        }
+        const f = smoothstep(0.10, 1.0, local);
+
+        // Obsidian silk light waves
+        ctx.save();
+        for (let k = 0; k < 5; k++) {
+          ctx.strokeStyle = `rgba(232, 207, 160, ${0.05 + k * 0.012})`;
+          ctx.lineWidth = 42;
+          ctx.beginPath();
+          for (let x = 0; x <= W; x += 32) {
+            const y = H * (0.22 + k * 0.14) + Math.sin(x * 0.004 + t * 0.9 + k) * 34;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Chromatic shockwave ring on impact
+        if (local < 0.45) {
+          const sp = smoothstep(0.10, 0.45, local);
+          const sr = R2 * 0.6 + sp * R1 * 1.85;
+          const sa = (1 - sp) * 0.58;
+          ctx.strokeStyle = `rgba(170, 214, 255, ${sa})`;
+          ctx.lineWidth = 3.2 * (1 - sp) + 0.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, sr, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Metallic liquid-platinum beveled emblem
+        const embY = cy - H * 0.04;
+        const embR1 = R1 * 0.86;
+        const embR2 = R2 * 0.86;
+
+        const metalGrad = ctx.createLinearGradient(cx - embR1, embY - embR1, cx + embR1, embY + embR1);
+        metalGrad.addColorStop(0, "#ffffff");
+        metalGrad.addColorStop(0.38, "#cfdcf0");
+        metalGrad.addColorStop(0.65, "#f0d7a7");
+        metalGrad.addColorStop(1, "#9bb2cf");
+
+        ctx.save();
+        ctx.globalAlpha = smoothstep(0.10, 0.28, local);
+        ctx.strokeStyle = metalGrad;
+        ctx.lineWidth = 4.2;
+        ctx.beginPath();
+        ctx.arc(cx, embY, embR1, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(cx, embY, embR1 - 10, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 3.0;
+        ctx.beginPath();
+        ctx.arc(cx, embY, embR2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, embY - embR2 * 0.68);
+        ctx.lineTo(cx + embR2 * 0.52, embY + embR2 * 0.40);
+        ctx.lineTo(cx - embR2 * 0.52, embY + embR2 * 0.40);
+        ctx.closePath();
+        ctx.moveTo(cx, embY - embR2 * 0.68);
+        ctx.lineTo(cx, embY + embR2 * 0.62);
+        ctx.moveTo(cx - embR2 * 0.58, embY);
+        ctx.lineTo(cx + embR2 * 0.58, embY);
+        ctx.stroke();
+
+        // Twin opposing orbiting comets
+        const orbitA = t * 1.45;
+        for (let c = 0; c < 2; c++) {
+          const a = orbitA + c * Math.PI;
+          const ox = cx + Math.cos(a) * (embR1 + 14);
+          const oy = embY + Math.sin(a) * (embR1 + 14);
+          ctx.strokeStyle = "rgba(232, 207, 160, 0.45)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, embY, embR1 + 14, a - 0.55, a);
+          ctx.stroke();
+          drawDiamondGlint(ox, oy, 30, 0.9);
+        }
+
+        // Brand lockup text
+        const textAlpha = smoothstep(0.26, 0.55, local);
+        ctx.globalAlpha = textAlpha;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#f4f6fb";
+        ctx.font = '600 26px Georgia, "Noto Serif SC", serif';
+        ctx.fillText("NATURE OR NOTHING · BRAND CINEMA", cx, embY + embR1 + 54);
+        ctx.fillStyle = "#e8cfa0";
+        ctx.font = '500 13px ui-monospace, Menlo, monospace';
+        ctx.fillText("ZERO HALLUCINATION · 1:1 GEOMETRIC REGISTRATION · LIVING VFX", cx, embY + embR1 + 80);
+        ctx.restore();
+
+        // Impact diamond glint burst
+        if (local < 0.36) {
+          const burst = Math.sin(smoothstep(0.10, 0.36, local) * Math.PI);
+          drawDiamondGlint(cx, embY, 155, burst * 1.25);
+        } else {
+          // Subtle persistent crown jewel glint
+          const shimmer = 0.45 + 0.35 * Math.sin(t * 3.1);
+          drawDiamondGlint(cx + embR1 * 0.71, embY - embR1 * 0.71, 44, shimmer * f);
+        }
+      }
+    }
+
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (playing) {
+        simTime = (simTime + dt) % TOTAL_DUR;
+        slider.value = Math.round(simTime * 100);
+      }
+      drawFrame(simTime);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

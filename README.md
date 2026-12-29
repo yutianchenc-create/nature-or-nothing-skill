@@ -1,9 +1,13 @@
 # Nature or Nothing 模仿技能 (`nature-or-nothing-skill`)
 
+[![CI](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/pages.yml/badge.svg)](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e8cfa0.svg)](./LICENSE)
+
 > 面向 AI Agent 与视频创作者的**企业级品牌 / 校徽渐进光绘宣传片**制作技能（Skill）与开源 Python 渲染管线。
 > 深度融合 **奔驰《Nature or Nothing》** 自然几何美学、**奥迪豪车商业片**液态白金与钻石星芒质感，以及抖音爆款高校校徽渐进构筑工艺。
 
-[English README](./README.en.md) · [Agent Skill 规范 (`SKILL.md`)](./SKILL.md) · [完整踩坑复盘与电影镜头指南](./docs/workflow-and-pitfalls.md)
+**[在线交互式展示页（GitHub Pages）](https://yutianchenc-create.github.io/nature-or-nothing-skill/)** · [English README](./README.en.md) · [Agent Skill 规范 (`SKILL.md`)](./SKILL.md) · [完整踩坑复盘与电影镜头指南](./docs/workflow-and-pitfalls.md)
 
 ---
 
@@ -24,13 +28,19 @@
 ## 快速安装（作为 AI Agent Skill 使用）
 
 ### Claude Code / Codex / Antigravity / OpenClaw
-直接克隆到你的 Skills 目录即可自动发现 `SKILL.md`：
+一键脚本安装或直接克隆到你的 Skills 目录即可自动发现 `SKILL.md`：
+
+```powershell
+# Windows PowerShell 一键安装（支持 -Target gemini|codex|claude|all）
+irm https://raw.githubusercontent.com/yutianchenc-create/nature-or-nothing-skill/main/install.ps1 | iex
+```
 
 ```bash
-# Antigravity / Gemini
-git clone https://github.com/yutianchenc-create/nature-or-nothing-skill.git ~/.gemini/config/skills/nature-or-nothing-skill
+# macOS / Linux 一键安装
+curl -fsSL https://raw.githubusercontent.com/yutianchenc-create/nature-or-nothing-skill/main/install.sh | bash
 
-# Claude Code / Codex（按需放入对应 skills 目录）
+# 或手动克隆到对应 skills 目录
+git clone https://github.com/yutianchenc-create/nature-or-nothing-skill.git ~/.gemini/config/skills/nature-or-nothing-skill
 git clone https://github.com/yutianchenc-create/nature-or-nothing-skill.git ~/.codex/skills/nature-or-nothing-skill
 ```
 
@@ -71,6 +81,12 @@ python scripts/nature_or_nothing_pipeline.py verify deliver/master.mp4 work/fina
 
 ```text
 nature-or-nothing-skill/
+├── .github/workflows/
+│   ├── ci.yml                           # GitHub Actions 自动环境校验与端到端测试
+│   └── pages.yml                        # GitHub Pages 自动构建部署
+├── site/
+│   └── index.html                       # 交互式实时光绘展示页（GitHub Pages）
+├── install.ps1 / install.sh             # Windows / macOS / Linux 一键安装脚本
 ├── SKILL.md                             # Agent 技能主规范（标准 YAML Frontmatter）
 ├── README.md                            # 中文说明文档
 ├── README.en.md                         # English documentation

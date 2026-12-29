@@ -1,8 +1,12 @@
 # Nature or Nothing Imitation Skill (`nature-or-nothing-skill`)
 
+[![CI](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/ci.yml/badge.svg)](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/ci.yml)
+[![Deploy GitHub Pages](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/pages.yml/badge.svg)](https://github.com/yutianchenc-create/nature-or-nothing-skill/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-e8cfa0.svg)](./LICENSE)
+
 > An open-source AI Agent Skill (`SKILL.md`) and procedural Python cinema pipeline for creating **luxury brand & university emblem promotional videos** inspired by **Mercedes-Benz *Nature or Nothing***, **Audi luxury automotive commercials**, and viral progressive emblem-construction videos.
 
-[中文文档](./README.md) · [Agent Skill Spec (`SKILL.md`)](./SKILL.md) · [Cinematography & Pitfalls Guide](./docs/workflow-and-pitfalls.md)
+**[Live Interactive Showcase (GitHub Pages)](https://yutianchenc-create.github.io/nature-or-nothing-skill/)** · [中文文档](./README.md) · [Agent Skill Spec (`SKILL.md`)](./SKILL.md) · [Cinematography & Pitfalls Guide](./docs/workflow-and-pitfalls.md)
 
 ---
 
@@ -20,7 +24,16 @@
 ## Installation
 
 ### As an AI Agent Skill (Antigravity / Claude Code / Codex)
+```powershell
+# Windows PowerShell one-liner
+irm https://raw.githubusercontent.com/yutianchenc-create/nature-or-nothing-skill/main/install.ps1 | iex
+```
+
 ```bash
+# macOS / Linux one-liner
+curl -fsSL https://raw.githubusercontent.com/yutianchenc-create/nature-or-nothing-skill/main/install.sh | bash
+
+# Or clone manually
 git clone https://github.com/yutianchenc-create/nature-or-nothing-skill.git ~/.gemini/config/skills/nature-or-nothing-skill
 ```
 
